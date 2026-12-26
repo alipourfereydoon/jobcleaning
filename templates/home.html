@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+{% load i18n static %}<html lang="{{ LANGUAGE_CODE }}" dir="{% if LANGUAGE_CODE == 'fa' %}rtl{% else %}ltr{% endif %}">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,7 @@
         <meta name="description" content="">
         <meta name="author" content="">
 
-        <title>Services | Bootstrap 5 Theme</title>
+        <title>{% trans "Clean Work — Cleaning Service" %}</title>
 
         <!-- CSS FILES -->        
         <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,23 +16,30 @@
         
         <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
 
-        <link href="css/bootstrap.min.css" rel="stylesheet">
+        <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
 
-        <link href="css/bootstrap-icons.css" rel="stylesheet">
+        <link href="{% static 'css/bootstrap-icons.css' %}" rel="stylesheet">
 
-        <link href="css/tooplate-clean-work.css" rel="stylesheet">
+        <link href="{% static 'css/tooplate-clean-work.css' %}" rel="stylesheet">
+
 <!--
 
-Tooplate 2132 Clean Work
+Tooplate 2132 {% trans "Clean Work" %}
 
 https://www.tooplate.com/view/2132-clean-work
 
 Free Bootstrap 5 HTML Template
 
 -->
-    </head>
+    <link href="{% static 'css/part1.css' %}" rel="stylesheet">
+</head>
     
     <body>
+<div class="container py-3"><div class="d-flex lang-bar align-items-center" role="group" aria-label="Language">
+<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="language" value="fa"><button class="flag-btn {% if LANGUAGE_CODE == 'fa' %}active{% endif %}" type="submit"><img src="{% static 'flags/ir.svg' %}" alt="ایران"> فارسی</button></form>
+<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="language" value="en"><button class="flag-btn {% if LANGUAGE_CODE == 'en' %}active{% endif %}" type="submit"><img src="{% static 'flags/gb.svg' %}" alt="United Kingdom"> English</button></form>
+<form action="{% url 'set_language' %}" method="post" class="d-inline">{% csrf_token %}<input type="hidden" name="language" value="de"><button class="flag-btn {% if LANGUAGE_CODE == 'de' %}active{% endif %}" type="submit"><img src="{% static 'flags/de.svg' %}" alt="Deutschland"> Deutsch</button></form>
+</div></div>
 
         <header class="site-header">
             <div class="container">
@@ -41,12 +48,12 @@ Free Bootstrap 5 HTML Template
                     <div class="col-lg-12 col-12 d-flex flex-wrap">
                         <p class="d-flex me-4 mb-0">
                             <i class="bi-house-fill me-2"></i>
-                            One-Stop Cleaning Service
+                            {% trans "One-Stop Cleaning Service" %}
                         </p>
 
                         <p class="d-flex d-lg-block d-md-block d-none me-4 mb-0">
                             <i class="bi-clock-fill me-2"></i>
-                            <strong class="me-2">Mon - Fri</strong> 8:00 AM - 5:30 PM
+                            <strong class="me-2">{% trans "Mon - Fri" %}</strong> 8:00 AM - 5:30 PM
                         </p>
 
                         <p class="site-header-icon-wrap text-white d-flex mb-0 ms-auto">
@@ -64,10 +71,10 @@ Free Bootstrap 5 HTML Template
 
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <a class="navbar-brand" href="index.html">
-                    <img src="images/bubbles.png" class="logo img-fluid" alt="">
+                <a class="navbar-brand" href="{% url 'home' %}">
+                    <img src="{% static 'images/bubbles.png' %}" class="logo img-fluid" alt="">
 
-                    <span class="ms-2">Clean Work</span>
+                    <span class="ms-2">{% trans "Clean Work" %}</span>
                 </a>
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
@@ -77,27 +84,27 @@ Free Bootstrap 5 HTML Template
                 <div class="collapse navbar-collapse" id="navbarNav">
                     <ul class="navbar-nav ms-auto">
                         <li class="nav-item">
-                            <a class="nav-link" href="index.html">Home</a>
+                            <a class="nav-link active" href="{% url 'home' %}">{% trans "Home" %}</a>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="about.html">About Us</a>
+                            <a class="nav-link" href="about.html">{% trans "About Us" %}</a>
                         </li>
 
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle" href="#section_5" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">Pages</a>
+                            <a class="nav-link dropdown-toggle" href="#section_5" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">{% trans "Pages" %}</a>
 
                             <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
-                                <li><a class="dropdown-item active" href="services.html">Our Services</a></li>
+                                <li><a class="dropdown-item" href="services.html">{% trans "Our Services" %}</a></li>
 
-                                <li><a class="dropdown-item" href="coming-soon.html">Coming Soon</a></li>
+                                <li><a class="dropdown-item" href="coming-soon.html">{% trans "Coming Soon" %}</a></li>
 
-                                <li><a class="dropdown-item" href="page-404.html">Page 404</a></li>
+                                <li><a class="dropdown-item" href="page-404.html">{% trans "Page 404" %}</a></li>
                             </ul>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="contact.html">Contact</a>
+                            <a class="nav-link" href="contact.html">{% trans "Contact" %}</a>
                         </li>
 
                         <li class="nav-item ms-3">
@@ -110,24 +117,72 @@ Free Bootstrap 5 HTML Template
 
         <main>
 
-            <section class="banner-section d-flex justify-content-center align-items-end">
+            <section class="hero-section hero-section-full-height d-flex justify-content-center align-items-center">
                 <div class="section-overlay"></div>
 
                 <div class="container">
                     <div class="row">
 
-                        <div class="col-lg-7 col-12">
-                            <h1 class="text-white mb-lg-0">Services Listing</h1>
+                        <div class="col-lg-7 col-12 text-center mx-auto">
+                            <h1 class="cd-headline rotate-1 text-white mb-4 pb-2">
+                                <span>We clean your</span>
+                                <span class="cd-words-wrapper">
+                                    <b class="is-visible">House</b>
+                                    <b>Office</b>
+                                    <b>Kitchen</b>
+                                </span>
+                            </h1>
+
+                            <a class="custom-btn btn button button--atlas smoothscroll me-3" href="#intro-section">
+                                <span>{% trans "Introduction" %}</span>
+
+                                <div class="marquee" aria-hidden="true">
+                                    <div class="marquee__inner">
+                                        <span>{% trans "Introduction" %}</span>
+                                        <span>{% trans "Introduction" %}</span>
+                                        <span>{% trans "Introduction" %}</span>
+                                        <span>{% trans "Introduction" %}</span>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a class="custom-btn custom-border-btn custom-btn-bg-white btn button button--pan smoothscroll" href="#services-section">
+                                <span>{% trans "Explore Services" %}</span>
+                            </a>
                         </div>
 
-                        <div class="col-lg-4 col-12 d-flex justify-content-lg-end align-items-center ms-auto">
-                            <nav aria-label="breadcrumb">
-                                <ol class="breadcrumb justify-content-center">
-                                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    </div>
+                </div>
 
-                                    <li class="breadcrumb-item active" aria-current="page">Services Listing</li>
-                                </ol>
-                            </nav>
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#ffffff" fill-opacity="1" d="M0,224L40,229.3C80,235,160,245,240,250.7C320,256,400,256,480,240C560,224,640,192,720,176C800,160,880,160,960,138.7C1040,117,1120,75,1200,80C1280,85,1360,139,1400,165.3L1440,192L1440,320L1400,320C1360,320,1280,320,1200,320C1120,320,1040,320,960,320C880,320,800,320,720,320C640,320,560,320,480,320C400,320,320,320,240,320C160,320,80,320,40,320L0,320Z"></path></svg>
+            </section>
+
+
+            <section class="intro-section" id="intro-section">
+                <div class="container">
+                    <div class="row justify-content-lg-center align-items-center">
+
+                        <div class="col-lg-6 col-12">
+                            <h2 class="mb-4">{% trans "Reliable & Fast Cleaning" %} <br> Service</h2>
+
+                            <p><a href="#">{% trans "Clean Work" %}</a> is a Bootstrap v.5.1.3 HTML CSS template for free download provided by Tooplate. You can use this layout for any purpose. Images are taken from <a rel="nofollow" href="https://www.freepik.com/" target="_blank">FreePik</a> and <a rel="nofollow" href="https://worldvectorlogo.com/" target="_blank">WorldVectorLogo</a> websites.</p>
+                            <p>You <strong>may not</strong> redistribute this template ZIP file on any other template collection website. Please <a href="https://www.tooplate.com/contact" target="_blank">contact us</a> for more info. Thank you.</p>
+                        </div>
+
+                        <div class="col-lg-6 col-12 custom-block-wrap">
+                            <img src="{% static 'images/male-wearing-apron-female-white-t-shirt-smiling-broadly-being-glad-clean.png' %}" class="img-fluid">
+
+                            <div class="custom-block d-flex flex-column">
+                                <h6 class="text-white mb-3">{% trans "Need Help?" %} <br> {% trans "Please call us:" %}</h6>
+
+                                <p class="d-flex mb-0">
+                                    <i class="bi-telephone-fill custom-icon me-2"></i>
+
+                                    <a href="tel: 110-220-9800">
+                                        110-220-9800
+                                    </a>
+                                </p>
+                            </div>
                         </div>
 
                     </div>
@@ -135,18 +190,22 @@ Free Bootstrap 5 HTML Template
             </section>
 
 
-            <section class="services-section section-padding">           
+            <section class="services-section section-padding section-bg" id="services-section">                
                 <div class="container">
                     <div class="row">
 
+                        <div class="col-lg-12 col-12">
+                            <h2 class="mb-4">{% trans "Our best offers" %}</h2>
+                        </div>
+
                         <div class="col-lg-6 col-12">
-                            <div class="services-thumb section-bg mb-lg-0">
+                            <div class="services-thumb">
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
                                             <a href="services-detail.html">
-                                                <img src="images/services/people-taking-care-office-cleaning.jpg" class="services-image img-fluid" alt="">
-                                                <img src="images/services/person-taking-care-office.jpg" class="services-image services-image-hover img-fluid" alt="">
+                                                <img src="{% static 'images/services/people-taking-care-office-cleaning.jpg' %}" class="services-image img-fluid" alt="">
+                                                <img src="{% static 'images/services/person-taking-care-office.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
                                                 <div class="services-icon-wrap">
                                                     <div class="d-flex justify-content-between align-items-center">
@@ -168,7 +227,7 @@ Free Bootstrap 5 HTML Template
                                     <div class="col-lg-7 col-md-7 col-12 d-flex align-items-center">
                                         <div class="services-info mt-4 mt-lg-0 mt-md-0">
                                             <h4 class="services-title mb-1 mb-lg-2">
-                                                <a class="services-title-link" href="services-detail.html">Office Cleaning</a>
+                                                <a class="services-title-link" href="services-detail.html">{% trans "Office Cleaning" %}</a>
                                             </h4>
 
                                             <p>Best Cleaning Service Provider Ipsum dolor sit consectetur kengan</p>
@@ -183,14 +242,14 @@ Free Bootstrap 5 HTML Template
                                                 </div>
 
                                                 <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
-                                                    <span>Learn More</span>
+                                                    <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
                                                         <div class="marquee__inner">
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
                                                         </div>
                                                     </div>
                                                 </a>
@@ -202,13 +261,13 @@ Free Bootstrap 5 HTML Template
                         </div>
 
                         <div class="col-lg-6 col-12">
-                            <div class="services-thumb section-bg mb-lg-0">
+                            <div class="services-thumb">
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
                                             <a href="services-detail.html">
-                                                <img src="images/services/young-smiling-woman-wearing-rubber-gloves-cleaning-stove.jpg" class="services-image img-fluid" alt="">
-                                                <img src="images/services/woman-holding-rag-detergent-cleaning-cooker.jpg" class="services-image services-image-hover img-fluid" alt="">
+                                                <img src="{% static 'images/services/young-smiling-woman-wearing-rubber-gloves-cleaning-stove.jpg' %}" class="services-image img-fluid" alt="">
+                                                <img src="{% static 'images/services/woman-holding-rag-detergent-cleaning-cooker.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
                                                 <div class="services-icon-wrap">
                                                     <div class="d-flex justify-content-between align-items-center">
@@ -245,14 +304,14 @@ Free Bootstrap 5 HTML Template
                                                 </div>
 
                                                 <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
-                                                    <span>Learn More</span>
+                                                    <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
                                                         <div class="marquee__inner">
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
                                                         </div>
                                                     </div>
                                                 </a>
@@ -263,23 +322,14 @@ Free Bootstrap 5 HTML Template
                             </div>
                         </div>
 
-                    </div>
-                </div>
-            </section>
-         
-
-            <section class="services-section section-padding section-bg">                
-                <div class="container">
-                    <div class="row">
-
                         <div class="col-lg-6 col-12">
                             <div class="services-thumb mb-lg-0">
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
                                             <a href="services-detail.html">
-                                                <img src="images/services/man-polishing-car-inside-car-service.jpg" class="services-image img-fluid" alt="">
-                                                <img src="images/services/man-polishing-car-inside.jpg" class="services-image services-image-hover img-fluid" alt="">
+                                                <img src="{% static 'images/services/man-polishing-car-inside-car-service.jpg' %}" class="services-image img-fluid" alt="">
+                                                <img src="{% static 'images/services/man-polishing-car-inside.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
                                                 <div class="services-icon-wrap">
                                                     <div class="d-flex justify-content-between align-items-center">
@@ -316,14 +366,14 @@ Free Bootstrap 5 HTML Template
                                                 </div>
 
                                                 <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
-                                                    <span>Learn More</span>
+                                                    <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
                                                         <div class="marquee__inner">
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
                                                         </div>
                                                     </div>
                                                 </a>
@@ -340,8 +390,8 @@ Free Bootstrap 5 HTML Template
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
                                             <a href="services-detail.html">
-                                                <img src="images/services/professional-industrial-cleaner-protective-uniform-cleaning-floor-food-processing-plant.jpg" class="services-image img-fluid" alt="">
-                                                <img src="images/services/close-up-mop-cleaning-industrial-plant-floor.jpg" class="services-image services-image-hover img-fluid" alt="">
+                                                <img src="{% static 'images/services/professional-industrial-cleaner-protective-uniform-cleaning-floor-food-processing-plant.jpg' %}" class="services-image img-fluid" alt="">
+                                                <img src="{% static 'images/services/close-up-mop-cleaning-industrial-plant-floor.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
                                                 <div class="services-icon-wrap">
                                                     <div class="d-flex justify-content-between align-items-center">
@@ -378,14 +428,14 @@ Free Bootstrap 5 HTML Template
                                                 </div>
 
                                                 <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
-                                                    <span>Learn More</span>
+                                                    <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
                                                         <div class="marquee__inner">
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
-                                                            <span>Learn More</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
+                                                            <span>{% trans "Learn More" %}</span>
                                                         </div>
                                                     </div>
                                                 </a>
@@ -393,6 +443,147 @@ Free Bootstrap 5 HTML Template
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+
+            <section class="testimonial-section section-padding section-bg">
+                <div class="section-overlay"></div>
+
+                <div class="container">
+                    <div class="row">
+
+                        <div class="col-lg-12 col-12 text-center">
+                            <h2 class="text-white mb-4">Happy Customers</h2>
+                        </div>
+
+                        <div class="col-lg-4 col-12">
+                            <div class="featured-block">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{% static 'images/avatar/happy-customer-01.jpg' %}" class="avatar-image img-fluid">
+
+                                    <div class="ms-3">
+                                        <h4 class="mb-0">Marie</h4>
+
+                                        <div class="reviews-icons mb-1">
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mb-0">Best Cleaning Service Provider Ipsum dolor sit consectetur kengan</p>
+                            </div>
+
+                            <div class="featured-block mb-lg-0">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{% static 'images/avatar/happy-customer-02.jpg' %}" class="avatar-image img-fluid">
+
+                                    <div class="ms-3">
+                                        <h4 class="mb-0">Nana</h4>
+
+                                        <div class="reviews-icons mb-1">
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-12">
+                            <div class="featured-block">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{% static 'images/avatar/happy-customer-03.jpg' %}" class="avatar-image img-fluid">
+
+                                    <div class="ms-3">
+                                        <h4 class="mb-0">Elon</h4>
+
+                                        <div class="reviews-icons mb-1">
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+                            </div>
+
+                            <div class="featured-block mb-lg-0">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{% static 'images/avatar/happy-customer-04.jpg' %}" class="avatar-image img-fluid">
+
+                                    <div class="ms-3">
+                                        <h4 class="mb-0">Josh</h4>
+
+                                        <div class="reviews-icons mb-1">
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star"></i>
+                                            <i class="bi-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-12">
+                            <div class="featured-block">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{% static 'images/avatar/happy-customer-05.jpg' %}" class="avatar-image img-fluid">
+
+                                    <div class="ms-3">
+                                        <h4 class="mb-0">Katie</h4>
+
+                                        <div class="reviews-icons mb-1">
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore.</p>
+                            </div>
+
+                            <div class="featured-block mb-lg-0">
+                                <div class="d-flex align-items-center mb-3">
+                                    <img src="{% static 'images/avatar/happy-customer-06.jpg' %}" class="avatar-image img-fluid">
+
+                                    <div class="ms-3">
+                                        <h4 class="mb-0">Shai</h4>
+
+                                        <div class="reviews-icons mb-1">
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star-fill"></i>
+                                            <i class="bi-star"></i>
+                                            <i class="bi-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <p class="mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
                             </div>
                         </div>
 
@@ -410,23 +601,23 @@ Free Bootstrap 5 HTML Template
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6">
-                            <img src="images/partners/toprak-leasing.svg" class="partners-image img-fluid">
+                            <img src="{% static 'images/partners/toprak-leasing.svg' %}" class="partners-image img-fluid">
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6">
-                            <img src="images/partners/glorix.svg" class="partners-image img-fluid">
+                            <img src="{% static 'images/partners/glorix.svg' %}" class="partners-image img-fluid">
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6">
-                            <img src="images/partners/woocommerce.svg" class="partners-image img-fluid">
+                            <img src="{% static 'images/partners/woocommerce.svg' %}" class="partners-image img-fluid">
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6">
-                            <img src="images/partners/rolf-leasing.svg" class="partners-image img-fluid">
+                            <img src="{% static 'images/partners/rolf-leasing.svg' %}" class="partners-image img-fluid">
                         </div>
 
                         <div class="col-lg-2 col-md-4 col-6">
-                            <img src="images/partners/unilabs.svg" class="partners-image img-fluid">
+                            <img src="{% static 'images/partners/unilabs.svg' %}" class="partners-image img-fluid">
                         </div>
 
                     </div>
@@ -434,28 +625,29 @@ Free Bootstrap 5 HTML Template
             </section>
         </main>
 
+
         <footer class="site-footer">
             <div class="container">
                 <div class="row">
 
                     <div class="col-lg-12 col-12 d-flex align-items-center mb-4 pb-2">
                         <div>
-                            <img src="images/bubbles.png" class="logo img-fluid" alt="">
+                            <img src="{% static 'images/bubbles.png' %}" class="logo img-fluid" alt="">
                         </div>
 
                         <ul class="footer-menu d-flex flex-wrap ms-5">
-                            <li class="footer-menu-item"><a href="#" class="footer-menu-link">About Us</a></li>
+                            <li class="footer-menu-item"><a href="#" class="footer-menu-link">{% trans "About Us" %}</a></li>
 
                             <li class="footer-menu-item"><a href="#" class="footer-menu-link">Blog</a></li>
 
                             <li class="footer-menu-item"><a href="#" class="footer-menu-link">Reviews</a></li>
 
-                            <li class="footer-menu-item"><a href="#" class="footer-menu-link">Contact</a></li>
+                            <li class="footer-menu-item"><a href="#" class="footer-menu-link">{% trans "Contact" %}</a></li>
                         </ul>
                     </div>
 
                     <div class="col-lg-5 col-12 mb-4 mb-lg-0">
-                        <h5 class="site-footer-title mb-3">Our Services</h5>
+                        <h5 class="site-footer-title mb-3">{% trans "Our Services" %}</h5>
 
                         <ul class="footer-menu">
                             <li class="footer-menu-item">
@@ -482,7 +674,7 @@ Free Bootstrap 5 HTML Template
                             <li class="footer-menu-item">
                                 <a href="#" class="footer-menu-link">
                                     <i class="bi-chevron-double-right footer-menu-link-icon me-2"></i>
-                                    Office Cleaning
+                                    {% trans "Office Cleaning" %}
                                 </a>
                             </li>
 
@@ -547,7 +739,7 @@ Free Bootstrap 5 HTML Template
                         <div class="featured-block">
                             <h5 class="text-white mb-3">Service Hours</h5>
 
-                            <strong class="d-block text-white mb-1">Mon - Fri</strong>
+                            <strong class="d-block text-white mb-1">{% trans "Mon - Fri" %}</strong>
 
                             <p class="text-white mb-3">8:00 AM - 5:30 PM</p>
 
@@ -564,7 +756,7 @@ Free Bootstrap 5 HTML Template
                     <div class="row">
 
                         <div class="col-lg-6 col-12">
-                            <p class="copyright-text mb-0">Copyright © 2036 Clean Work Co., Ltd.</p>
+                            <p class="copyright-text mb-0">Copyright © 2036 {% trans "Clean Work" %} Co., Ltd.</p>
                         </div>
                         
                         <div class="col-lg-6 col-12 text-end">
@@ -578,15 +770,15 @@ Free Bootstrap 5 HTML Template
         </footer>
 
         <!-- JAVASCRIPT FILES -->
-        <script src="js/jquery.min.js"></script>
-        <script src="js/bootstrap.min.js"></script>
-        <script src="js/jquery.backstretch.min.js"></script>
-        <script src="js/counter.js"></script>
-        <script src="js/countdown.js"></script>
-        <script src="js/init.js"></script>
-        <script src="js/modernizr.js"></script>
-        <script src="js/animated-headline.js"></script>
-        <script src="js/custom.js"></script>
+        <script src="{% static 'js/jquery.min.js' %}"></script>
+        <script src="{% static 'js/bootstrap.min.js' %}"></script>
+        <script src="{% static 'js/jquery.backstretch.min.js' %}"></script>
+        <script src="{% static 'js/counter.js' %}"></script>
+        <script src="{% static 'js/countdown.js' %}"></script>
+        <script src="{% static 'js/init.js' %}"></script>
+        <script src="{% static 'js/modernizr.js' %}"></script>
+        <script src="{% static 'js/animated-headline.js' %}"></script>
+        <script src="{% static 'js/custom.js' %}"></script>
 
     </body>
 </html>

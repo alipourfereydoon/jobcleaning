@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: de\n"
+
+msgid "Clean Work — Cleaning Service"
+msgstr "Clean Work — Reinigungsservice"
+
+msgid "One-Stop Cleaning Service"
+msgstr "Ihr Reinigungsservice aus einer Hand"
+
+msgid "Mon - Fri"
+msgstr "Mo - Fr"
+
+msgid "Clean Work"
+msgstr "Clean Work"
+
+msgid "Home"
+msgstr "Startseite"
+
+msgid "About Us"
+msgstr "Über uns"
+
+msgid "Pages"
+msgstr "Seiten"
+
+msgid "Our Services"
+msgstr "Unsere Leistungen"
+
+msgid "Coming Soon"
+msgstr "Demnächst"
+
+msgid "Page 404"
+msgstr "Seite 404"
+
+msgid "Contact"
+msgstr "Kontakt"
+
+msgid "Introduction"
+msgstr "Einleitung"
+
+msgid "Explore Services"
+msgstr "Leistungen entdecken"
+
+msgid "Reliable & Fast Cleaning"
+msgstr "Zuverlässige & schnelle Reinigung"
+
+msgid "Our best offers"
+msgstr "Unsere besten Angebote"
+
+msgid "Office Cleaning"
+msgstr "Büroreinigung"
+
+msgid "Learn More"
+msgstr "Mehr erfahren"
+
+msgid "Need Help?"
+msgstr "Brauchen Sie Hilfe?"
+
+msgid "Please call us:"
+msgstr "Bitte rufen Sie uns an:"

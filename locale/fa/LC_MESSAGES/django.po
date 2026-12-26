@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa\n"
+
+msgid "Clean Work — Cleaning Service"
+msgstr "کلین ورک — خدمات نظافت"
+
+msgid "One-Stop Cleaning Service"
+msgstr "خدمات نظافت یکجا"
+
+msgid "Mon - Fri"
+msgstr "دوشنبه - جمعه"
+
+msgid "Clean Work"
+msgstr "کلین ورک"
+
+msgid "Home"
+msgstr "خانه"
+
+msgid "About Us"
+msgstr "درباره ما"
+
+msgid "Pages"
+msgstr "صفحات"
+
+msgid "Our Services"
+msgstr "خدمات ما"
+
+msgid "Coming Soon"
+msgstr "به‌زودی"
+
+msgid "Page 404"
+msgstr "صفحه ۴۰۴"
+
+msgid "Contact"
+msgstr "تماس"
+
+msgid "Introduction"
+msgstr "معرفی"
+
+msgid "Explore Services"
+msgstr "مشاهده خدمات"
+
+msgid "Reliable & Fast Cleaning"
+msgstr "خدمات نظافت قابل اعتماد و سریع"
+
+msgid "Our best offers"
+msgstr "بهترین پیشنهادهای ما"
+
+msgid "Office Cleaning"
+msgstr "نظافت دفتر"
+
+msgid "Learn More"
+msgstr "بیشتر بدانید"
+
+msgid "Need Help?"
+msgstr "کمک لازم دارید؟"
+
+msgid "Please call us:"
+msgstr "لطفاً با ما تماس بگیرید:"
