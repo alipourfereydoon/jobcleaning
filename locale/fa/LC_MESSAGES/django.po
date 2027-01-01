@@ -1,7 +1,8 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: fa\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "Clean Work — Cleaning Service"
 msgstr "کلین ورک — خدمات نظافت"
@@ -59,3 +60,6 @@ msgstr "کمک لازم دارید؟"
 
 msgid "Please call us:"
 msgstr "لطفاً با ما تماس بگیرید:"
+
+msgid "Thank you! Your message has been received."
+msgstr "ممنون! پیام شما دریافت شد."

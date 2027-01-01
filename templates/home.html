@@ -88,23 +88,23 @@ Free Bootstrap 5 HTML Template
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="about.html">{% trans "About Us" %}</a>
+                            <a class="nav-link" href="{% url 'about' %}">{% trans "About Us" %}</a>
                         </li>
 
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" href="#section_5" id="navbarLightDropdownMenuLink" role="button" data-bs-toggle="dropdown" aria-expanded="false">{% trans "Pages" %}</a>
 
                             <ul class="dropdown-menu dropdown-menu-light" aria-labelledby="navbarLightDropdownMenuLink">
-                                <li><a class="dropdown-item" href="services.html">{% trans "Our Services" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'services' %}">{% trans "Our Services" %}</a></li>
 
-                                <li><a class="dropdown-item" href="coming-soon.html">{% trans "Coming Soon" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'coming_soon' %}">{% trans "Coming Soon" %}</a></li>
 
-                                <li><a class="dropdown-item" href="page-404.html">{% trans "Page 404" %}</a></li>
+                                <li><a class="dropdown-item" href="{% url 'page_404' %}">{% trans "Page 404" %}</a></li>
                             </ul>
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link" href="contact.html">{% trans "Contact" %}</a>
+                            <a class="nav-link" href="{% url 'contact' %}">{% trans "Contact" %}</a>
                         </li>
 
                         <li class="nav-item ms-3">
@@ -203,7 +203,7 @@ Free Bootstrap 5 HTML Template
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
-                                            <a href="services-detail.html">
+                                            <a href="{% url 'service_detail' %}">
                                                 <img src="{% static 'images/services/people-taking-care-office-cleaning.jpg' %}" class="services-image img-fluid" alt="">
                                                 <img src="{% static 'images/services/person-taking-care-office.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
@@ -227,7 +227,7 @@ Free Bootstrap 5 HTML Template
                                     <div class="col-lg-7 col-md-7 col-12 d-flex align-items-center">
                                         <div class="services-info mt-4 mt-lg-0 mt-md-0">
                                             <h4 class="services-title mb-1 mb-lg-2">
-                                                <a class="services-title-link" href="services-detail.html">{% trans "Office Cleaning" %}</a>
+                                                <a class="services-title-link" href="{% url 'service_detail' %}">{% trans "Office Cleaning" %}</a>
                                             </h4>
 
                                             <p>Best Cleaning Service Provider Ipsum dolor sit consectetur kengan</p>
@@ -241,7 +241,7 @@ Free Bootstrap 5 HTML Template
                                                     <i class="bi-star"></i>
                                                 </div>
 
-                                                <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
+                                                <a href="{% url 'service_detail' %}" class="custom-btn btn button button--atlas mt-2 ms-auto">
                                                     <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
@@ -265,7 +265,7 @@ Free Bootstrap 5 HTML Template
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
-                                            <a href="services-detail.html">
+                                            <a href="{% url 'service_detail' %}">
                                                 <img src="{% static 'images/services/young-smiling-woman-wearing-rubber-gloves-cleaning-stove.jpg' %}" class="services-image img-fluid" alt="">
                                                 <img src="{% static 'images/services/woman-holding-rag-detergent-cleaning-cooker.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
@@ -289,7 +289,7 @@ Free Bootstrap 5 HTML Template
                                     <div class="col-lg-7 col-md-7 col-12 d-flex align-items-center">
                                         <div class="services-info mt-4 mt-lg-0 mt-md-0">
                                             <h4 class="services-title mb-1 mb-lg-2">
-                                                <a class="services-title-link" href="services-detail.html">Kitchen Cleaning</a>
+                                                <a class="services-title-link" href="{% url 'service_detail' %}">Kitchen Cleaning</a>
                                             </h4>
 
                                             <p>Best Cleaning Service Provider Ipsum dolor sit consectetur kengan</p>
@@ -303,7 +303,7 @@ Free Bootstrap 5 HTML Template
                                                     <i class="bi-star-fill"></i>
                                                 </div>
 
-                                                <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
+                                                <a href="{% url 'service_detail' %}" class="custom-btn btn button button--atlas mt-2 ms-auto">
                                                     <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
@@ -327,7 +327,7 @@ Free Bootstrap 5 HTML Template
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
-                                            <a href="services-detail.html">
+                                            <a href="{% url 'service_detail' %}">
                                                 <img src="{% static 'images/services/man-polishing-car-inside-car-service.jpg' %}" class="services-image img-fluid" alt="">
                                                 <img src="{% static 'images/services/man-polishing-car-inside.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
@@ -351,7 +351,7 @@ Free Bootstrap 5 HTML Template
                                     <div class="col-lg-7 col-md-7 col-12 d-flex align-items-center">
                                         <div class="services-info mt-4 mt-lg-0 mt-md-0">
                                             <h4 class="services-title mb-1 mb-lg-2">
-                                                <a class="services-title-link" href="services-detail.html">Car Washing</a>
+                                                <a class="services-title-link" href="{% url 'service_detail' %}">Car Washing</a>
                                             </h4>
 
                                             <p>Best Cleaning Service Provider Ipsum dolor sit consectetur kengan</p>
@@ -365,7 +365,7 @@ Free Bootstrap 5 HTML Template
                                                     <i class="bi-star-fill"></i>
                                                 </div>
 
-                                                <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
+                                                <a href="{% url 'service_detail' %}" class="custom-btn btn button button--atlas mt-2 ms-auto">
                                                     <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
@@ -389,7 +389,7 @@ Free Bootstrap 5 HTML Template
                                 <div class="row">
                                     <div class="col-lg-5 col-md-5 col-12">
                                         <div class="services-image-wrap">
-                                            <a href="services-detail.html">
+                                            <a href="{% url 'service_detail' %}">
                                                 <img src="{% static 'images/services/professional-industrial-cleaner-protective-uniform-cleaning-floor-food-processing-plant.jpg' %}" class="services-image img-fluid" alt="">
                                                 <img src="{% static 'images/services/close-up-mop-cleaning-industrial-plant-floor.jpg' %}" class="services-image services-image-hover img-fluid" alt="">
 
@@ -413,7 +413,7 @@ Free Bootstrap 5 HTML Template
                                     <div class="col-lg-7 col-md-7 col-12 d-flex align-items-center">
                                         <div class="services-info mt-4 mt-lg-0 mt-md-0">
                                             <h4 class="services-title mb-1 mb-lg-2">
-                                                <a class="services-title-link" href="services-detail.html">Factory Cleaning</a>
+                                                <a class="services-title-link" href="{% url 'service_detail' %}">Factory Cleaning</a>
                                             </h4>
 
                                             <p>Best Cleaning Service Provider Ipsum dolor sit consectetur kengan</p>
@@ -427,7 +427,7 @@ Free Bootstrap 5 HTML Template
                                                     <i class="bi-star"></i>
                                                 </div>
 
-                                                <a href="services-detail.html" class="custom-btn btn button button--atlas mt-2 ms-auto">
+                                                <a href="{% url 'service_detail' %}" class="custom-btn btn button button--atlas mt-2 ms-auto">
                                                     <span>{% trans "Learn More" %}</span>
 
                                                     <div class="marquee" aria-hidden="true">
